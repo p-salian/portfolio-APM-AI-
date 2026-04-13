@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prajwal V Salian — Associate Product Manager (AI)</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif; background: #0A0F1E; color: #E8EDF5; line-height: 1.6; font-size: 15px; }
+  nav { position: sticky; top: 0; z-index: 100; background: rgba(10,15,30,0.85); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-bottom: 1px solid rgba(55,138,221,0.15); padding: 0 2rem; display: flex; align-items: center; justify-content: space-between; height: 56px; }
+  .nav-logo { font-size: 15px; font-weight: 600; color: #378ADD; letter-spacing: 0.02em; }
+  .nav-links { display: flex; gap: 1.5rem; }
+  .nav-links a { color: rgba(232,237,245,0.6); font-size: 13px; text-decoration: none; transition: color 0.2s; }
+  .nav-links a:hover { color: #378ADD; }
+  .hero { min-height: 92vh; display: flex; align-items: center; justify-content: center; padding: 5rem 2rem 4rem; position: relative; overflow: hidden; }
+  .hero-bg { position: absolute; inset: 0; z-index: 0; background: radial-gradient(ellipse 60% 50% at 20% 40%, rgba(55,138,221,0.12) 0%, transparent 70%), radial-gradient(ellipse 50% 60% at 80% 60%, rgba(29,158,117,0.08) 0%, transparent 70%), radial-gradient(ellipse 40% 40% at 50% 20%, rgba(127,119,221,0.06) 0%, transparent 60%); }
+  .grid-lines { position: absolute; inset: 0; z-index: 0; background-image: linear-gradient(rgba(55,138,221,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(55,138,221,0.04) 1px, transparent 1px); background-size: 60px 60px; }
+  .hero-content { position: relative; z-index: 1; max-width: 780px; text-align: center; }
+  .hero-badge { display: inline-flex; align-items: center; gap: 6px; background: rgba(55,138,221,0.12); border: 1px solid rgba(55,138,221,0.3); border-radius: 100px; padding: 6px 16px; font-size: 12px; color: #85B7EB; margin-bottom: 2rem; letter-spacing: 0.04em; text-transform: uppercase; }
+  .dot { width: 6px; height: 6px; border-radius: 50%; background: #1D9E75; animation: pulse 2s ease-in-out infinite; }
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(0.8)} }
+  h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); font-weight: 700; color: #F0F4FC; line-height: 1.15; margin-bottom: 1.2rem; letter-spacing: -0.02em; }
+  h1 span { color: #378ADD; }
+  .hero-sub { font-size: 1.1rem; color: rgba(232,237,245,0.6); max-width: 580px; margin: 0 auto 2.5rem; line-height: 1.7; }
+  .hero-cta { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-bottom: 3rem; }
+  .btn-primary { background: #378ADD; color: #fff; border: none; padding: 12px 28px; border-radius: 8px; font-size: 14px; font-weight: 500; cursor: pointer; text-decoration: none; transition: all 0.2s; display: inline-block; }
+  .btn-primary:hover { background: #185FA5; transform: translateY(-1px); }
+  .btn-ghost { background: transparent; color: #85B7EB; border: 1px solid rgba(55,138,221,0.4); padding: 12px 28px; border-radius: 8px; font-size: 14px; font-weight: 500; cursor: pointer; text-decoration: none; transition: all 0.2s; display: inline-block; }
+  .btn-ghost:hover { border-color: #378ADD; background: rgba(55,138,221,0.08); }
+  .stats-row { display: flex; gap: 2rem; justify-content: center; flex-wrap: wrap; padding-top: 1.5rem; border-top: 1px solid rgba(55,138,221,0.12); }
+  .stat { text-align: center; }
+  .stat-num { font-size: 1.6rem; font-weight: 700; color: #378ADD; }
+  .stat-label { font-size: 11px; color: rgba(232,237,245,0.45); text-transform: uppercase; letter-spacing: 0.06em; margin-top: 2px; }
+  section { padding: 5rem 2rem; max-width: 900px; margin: 0 auto; }
+  .section-tag { font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: #378ADD; margin-bottom: 0.75rem; }
+  h2 { font-size: 1.8rem; font-weight: 700; color: #F0F4FC; margin-bottom: 2.5rem; }
+  .strengths-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
+  .strength-card { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.07); border-radius: 12px; padding: 1.5rem; position: relative; overflow: hidden; transition: transform 0.2s, border-color 0.2s; }
+  .strength-card:hover { transform: translateY(-3px); border-color: rgba(55,138,221,0.3); }
+  .strength-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, var(--c1), var(--c2)); }
+  .strength-card.b1 { --c1: #378ADD; --c2: #1D9E75; }
+  .strength-card.b2 { --c1: #7F77DD; --c2: #378ADD; }
+  .strength-card.b3 { --c1: #1D9E75; --c2: #7F77DD; }
+  .strength-card.b4 { --c1: #BA7517; --c2: #378ADD; }
+  .strength-icon { font-size: 22px; margin-bottom: 0.75rem; }
+  .strength-title { font-size: 13px; font-weight: 600; color: #E8EDF5; margin-bottom: 0.4rem; }
+  .strength-desc { font-size: 12px; color: rgba(232,237,245,0.5); line-height: 1.5; }
+  .highlights-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
+  .highlight-card { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.07); border-radius: 12px; padding: 1.5rem; text-align: center; }
+  .highlight-num { font-size: 2rem; font-weight: 700; color: #378ADD; margin-bottom: 0.25rem; }
+  .highlight-desc { font-size: 12px; color: rgba(232,237,245,0.5); line-height: 1.5; }
+  .exp-list { display: flex; flex-direction: column; gap: 1.5rem; }
+  .exp-card { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.07); border-radius: 14px; padding: 1.75rem; transition: border-color 0.2s; }
+  .exp-card:hover { border-color: rgba(55,138,221,0.25); }
+  .exp-header { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 0.5rem; gap: 1rem; flex-wrap: wrap; }
+  .exp-title { font-size: 1rem; font-weight: 600; color: #F0F4FC; }
+  .exp-meta { font-size: 12px; color: rgba(232,237,245,0.4); white-space: nowrap; }
+  .exp-company { font-size: 13px; color: #378ADD; margin-bottom: 0.6rem; }
+  .exp-tag { display: inline-block; font-size: 11px; color: #5DCAA5; background: rgba(29,158,117,0.1); border: 1px solid rgba(29,158,117,0.2); border-radius: 4px; padding: 2px 8px; margin-bottom: 1rem; }
+  .exp-bullets { list-style: none; padding: 0; }
+  .exp-bullets li { font-size: 13px; color: rgba(232,237,245,0.65); padding: 4px 0 4px 16px; position: relative; line-height: 1.5; }
+  .exp-bullets li::before { content: '▸'; position: absolute; left: 0; color: #378ADD; font-size: 10px; top: 6px; }
+  strong { color: #E8EDF5; font-weight: 600; }
+  .projects-grid { display: grid; gap: 1.25rem; }
+  .project-card { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.07); border-radius: 14px; padding: 1.75rem; display: grid; grid-template-columns: 1fr auto; gap: 1rem; align-items: start; transition: all 0.2s; }
+  .project-card:hover { border-color: rgba(55,138,221,0.3); background: rgba(55,138,221,0.04); transform: translateX(3px); }
+  .project-badge { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 0.75rem; }
+  .badge { font-size: 11px; border-radius: 4px; padding: 2px 8px; border: 1px solid; }
+  .badge-blue { color: #85B7EB; background: rgba(55,138,221,0.1); border-color: rgba(55,138,221,0.25); }
+  .badge-purple { color: #AFA9EC; background: rgba(127,119,221,0.1); border-color: rgba(127,119,221,0.25); }
+  .badge-teal { color: #5DCAA5; background: rgba(29,158,117,0.1); border-color: rgba(29,158,117,0.25); }
+  .badge-amber { color: #FAC775; background: rgba(186,117,23,0.12); border-color: rgba(186,117,23,0.25); }
+  .project-title { font-size: 1rem; font-weight: 600; color: #F0F4FC; margin-bottom: 0.75rem; }
+  .project-row { display: flex; gap: 0.5rem; margin-bottom: 0.5rem; align-items: flex-start; }
+  .project-label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: rgba(232,237,245,0.35); min-width: 70px; margin-top: 1px; flex-shrink: 0; }
+  .project-val { font-size: 13px; color: rgba(232,237,245,0.65); line-height: 1.5; }
+  .project-arrow { font-size: 18px; color: rgba(55,138,221,0.4); align-self: center; }
+  .project-links { display: flex; gap: 8px; margin-top: 0.75rem; }
+  .proj-link { font-size: 12px; color: #85B7EB; background: rgba(55,138,221,0.1); border: 1px solid rgba(55,138,221,0.25); border-radius: 4px; padding: 3px 10px; text-decoration: none; transition: all 0.2s; }
+  .proj-link:hover { background: rgba(55,138,221,0.2); border-color: #378ADD; }
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
+  .skill-group { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.07); border-radius: 12px; padding: 1.25rem; }
+  .skill-group-title { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: #378ADD; margin-bottom: 0.75rem; font-weight: 600; }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .skill-tag { font-size: 12px; color: rgba(232,237,245,0.65); background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08); border-radius: 4px; padding: 3px 10px; }
+  .cert-list { display: flex; flex-direction: column; gap: 0.75rem; }
+  .cert-item { display: flex; align-items: center; gap: 12px; padding: 0.75rem 1rem; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.07); border-radius: 8px; }
+  .cert-dot { width: 8px; height: 8px; border-radius: 50%; background: #1D9E75; flex-shrink: 0; }
+  .cert-name { font-size: 13px; color: rgba(232,237,245,0.75); }
+  .cert-issuer { font-size: 11px; color: rgba(232,237,245,0.35); margin-top: 1px; }
+  .contact-section { padding: 4rem 2rem; text-align: center; background: linear-gradient(180deg, transparent, rgba(55,138,221,0.04)); border-top: 1px solid rgba(55,138,221,0.1); }
+  .contact-title { font-size: 1.6rem; font-weight: 700; color: #F0F4FC; margin-bottom: 0.75rem; }
+  .contact-sub { font-size: 14px; color: rgba(232,237,245,0.5); margin-bottom: 2rem; }
+  .contact-links { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+  .contact-link { display: flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; padding: 10px 18px; color: rgba(232,237,245,0.75); font-size: 13px; text-decoration: none; transition: all 0.2s; }
+  .contact-link:hover { border-color: #378ADD; color: #85B7EB; background: rgba(55,138,221,0.08); }
+  div[id] { scroll-margin-top: 70px; }
+</style>
+</head>
+<body>
+<nav>
+  <div class="nav-logo">PS</div>
+  <div class="nav-links">
+    <a href="#experience">Experience</a>
+    <a href="#projects">Projects</a>
+    <a href="#skills">Skills</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="grid-lines"></div>
+  <div class="hero-content">
+    <div class="hero-badge"><span class="dot"></span>AI Product · Open to APM roles · Bengaluru</div>
+    <h1>Prajwal V Salian<br><span>APM — AI Products</span></h1>
+    <p class="hero-sub">4+ years building and shipping AI/ML products end-to-end — from model design and validation to automation and delivery. Certified in AI-first PM and Advanced Data Science (IIT Madras).</p>
+    <div class="hero-cta">
+      <a href="/cdn-cgi/l/email-protection#c5b5b7a4afb2a4a9ebb6a4a9aca4abf4fcfcfdebb5b685a2a8a4aca9eba6aaa8" class="btn-primary">Get in Touch</a>
+      <a href="https://www.linkedin.com/in/prajwal-salian-0604a51b2/" class="btn-ghost" target="_blank">LinkedIn ↗</a>
+    </div>
+    <div class="stats-row">
+      <div class="stat"><div class="stat-num">4+</div><div class="stat-label">Years experience</div></div>
+      <div class="stat"><div class="stat-num">60%</div><div class="stat-label">Manual effort cut</div></div>
+      <div class="stat"><div class="stat-num">99%</div><div class="stat-label">Pipeline uptime</div></div>
+      <div class="stat"><div class="stat-num">1.5M+</div><div class="stat-label">SKUs analysed</div></div>
+    </div>
+  </div>
+</div>
+<section>
+  <div class="section-tag">Core strengths</div>
+  <h2>What I bring to AI product</h2>
+  <div class="strengths-grid">
+    <div class="strength-card b1"><div class="strength-icon">🤖</div><div class="strength-title">AI/ML product ownership</div><div class="strength-desc">Built, validated, and monitored ML models in production — from problem framing and model selection to release and iteration.</div></div>
+    <div class="strength-card b2"><div class="strength-icon">⚙️</div><div class="strength-title">Technical collaboration</div><div class="strength-desc">Working directly with engineers on requirements, tradeoffs, and execution — translating technical constraints into product decisions.</div></div>
+    <div class="strength-card b3"><div class="strength-icon">🧪</div><div class="strength-title">Experimentation & metrics</div><div class="strength-desc">Designing A/B tests, defining success metrics, interpreting outcomes, and iterating AI systems based on real data.</div></div>
+    <div class="strength-card b4"><div class="strength-icon">🎯</div><div class="strength-title">Product taste & UX</div><div class="strength-desc">Wireframing, user journey analysis, and feature prioritisation — balancing technical feasibility with user experience and business goals.</div></div>
+  </div>
+</section>
+<section style="padding-top: 0;">
+  <div class="section-tag">Impact highlights</div>
+  <h2>Numbers that matter</h2>
+  <div class="highlights-grid">
+    <div class="highlight-card"><div class="highlight-num">4%</div><div class="highlight-desc">AI model accuracy improvement via structured A/B experimentation</div></div>
+    <div class="highlight-card"><div class="highlight-num">99%</div><div class="highlight-desc">Pipeline uptime achieved through real-time ML monitoring and alerting</div></div>
+    <div class="highlight-card"><div class="highlight-num">40%</div><div class="highlight-desc">Analysis speed boost from end-to-end ML workflow automation</div></div>
+    <div class="highlight-card"><div class="highlight-num">60%</div><div class="highlight-desc">Reduction in manual effort via automated AI data pipelines</div></div>
+  </div>
+</section>
+<section id="experience">
+  <div class="section-tag">Work history</div>
+  <h2>Experience</h2>
+  <div class="exp-list">
+    <div class="exp-card">
+      <div class="exp-header"><div class="exp-title">AI Product & Analytics Lead</div><div class="exp-meta">Jan 2025 – Present</div></div>
+      <div class="exp-company">Merck Group · Bengaluru</div>
+      <div class="exp-tag">AI/ML products · Model monitoring · Production systems</div>
+      <ul class="exp-bullets">
+        <li>Owned end-to-end AI product lifecycle — model design, validation, performance monitoring, and production release across <strong>1.5M+ SKUs</strong></li>
+        <li>Partnered with engineering to ship real-time ML monitoring and alerting features, achieving <strong>99% pipeline uptime</strong> and cutting deployment issues by <strong>25%</strong></li>
+        <li>Designed and ran A/B experiments to validate AI model improvements — boosted model accuracy by <strong>4%</strong> and matching efficiency by <strong>30%</strong></li>
+        <li>Built KPI dashboards tracking AI model health and operational performance, speeding up anomaly detection by <strong>35%</strong></li>
+        <li>Automated Python-based AI data pipelines reducing manual processing by <strong>60%</strong> and data latency by <strong>50%</strong></li>
+      </ul>
+    </div>
+    <div class="exp-card">
+      <div class="exp-header"><div class="exp-title">Senior Associate, Product Analytics</div><div class="exp-meta">Sep 2019 – Dec 2022</div></div>
+      <div class="exp-company">Accenture · Mumbai</div>
+      <div class="exp-tag">AI-assisted workflows · Analytics products · Technical collaboration</div>
+      <ul class="exp-bullets">
+        <li>Drove discovery with business stakeholders to define product KPIs and analytics workflows aligned to business goals</li>
+        <li>Built leadership dashboards tracking 4+ core metrics, enabling rapid adjustment of product priorities</li>
+        <li>Identified funnel bottlenecks through root-cause analysis, raising process efficiency by <strong>25%</strong></li>
+        <li>Led and grew a <strong>14-person team</strong>; training and calibrations improved throughput by <strong>30%</strong></li>
+        <li>Automated decision workflows reducing manual effort by <strong>40–50%</strong></li>
+      </ul>
+    </div>
+  </div>
+</section>
+<section id="projects">
+  <div class="section-tag">Featured work</div>
+  <h2>Technical product case studies</h2>
+  <div class="projects-grid">
+    <div class="project-card">
+      <div>
+        <div class="project-badge"><span class="badge badge-teal">ML / AI</span><span class="badge badge-blue">scikit-learn</span><span class="badge badge-purple">NLP Embeddings</span></div>
+        <div class="project-title">MatchMySKU — AI-Powered SKU Matching</div>
+        <div class="project-row"><span class="project-label">Problem</span><span class="project-val">Manual comparison of pharma SKUs vs competitors was slow, inconsistent, and unscalable — blocking competitive intelligence delivery</span></div>
+        <div class="project-row"><span class="project-label">What I built</span><span class="project-val">End-to-end ML product: NLP embeddings-based similarity scoring + Random Forest classifier, with full preprocessing pipeline and automated ingestion-to-output flow</span></div>
+        <div class="project-row"><span class="project-label">Impact</span><span class="project-val">Analysis speed up <strong>40%</strong>; reporting cycles cut by <strong>25%</strong>; eliminated manual effort entirely with reproducible, scalable outputs</span></div>
+      </div>
+      <div class="project-arrow">→</div>
+    </div>
+    <div class="project-card">
+      <div>
+        <div class="project-badge"><span class="badge badge-purple">Product Management</span><span class="badge badge-blue">A/B Testing</span><span class="badge badge-teal">RICE</span></div>
+        <div class="project-title">KUKU TV — AI-Informed Product Case Study</div>
+        <div class="project-row"><span class="project-label">Problem</span><span class="project-val">Activation and retention friction across the user journey causing drop-off before value was realised</span></div>
+        <div class="project-row"><span class="project-label">What I did</span><span class="project-val">Combined behavioural data analysis with RICE prioritisation; produced PRDs, wireframes, and A/B experimentation roadmap — balancing UX, technical feasibility, and business goals</span></div>
+        <div class="project-row"><span class="project-label">Outcome</span><span class="project-val">Recommendations projected to lift engagement by <strong>20%+</strong>; full product and engineering alignment on launch plan</span></div>
+        <div class="project-row"><span class="project-label">Artefacts</span><span class="project-val">PRDs · User stories · Wireframes · A/B roadmap</span></div>
+        <div class="project-links">
+          <a href="https://drive.google.com/drive/folders/1ERhOWGRwO1syZdPT-FwLnn6ERpED-n6Y?usp=drive_link" target="_blank" class="proj-link">Drive ↗</a>
+          <a href="https://github.com/p-salian/Product-Project-KUKU-TV-" target="_blank" class="proj-link">GitHub ↗</a>
+        </div>
+      </div>
+      <div class="project-arrow">→</div>
+    </div>
+    <div class="project-card">
+      <div>
+        <div class="project-badge"><span class="badge badge-amber">Predictive ML</span><span class="badge badge-blue">Python · SQL</span></div>
+        <div class="project-title">Predictive Demand Analysis — Walmart</div>
+        <div class="project-row"><span class="project-label">Problem</span><span class="project-val">Forecast demand trends and seasonality to support smarter inventory planning decisions</span></div>
+        <div class="project-row"><span class="project-label">What I did</span><span class="project-val">Built predictive ML workflow using historical sales, promotions, holidays, and store-level signals</span></div>
+        <div class="project-row"><span class="project-label">Outcome</span><span class="project-val">Insights supporting a <strong>15% reduction in stockouts</strong>; actionable overstock/understock risk flags for planning teams</span></div>
+        <div class="project-links">
+          <a href="https://github.com/p-salian/Predictive-Analysis-Wallmart" target="_blank" class="proj-link">GitHub ↗</a>
+        </div>
+      </div>
+      <div class="project-arrow">→</div>
+    </div>
+  </div>
+</section>
+<section id="skills">
+  <div class="section-tag">Capabilities</div>
+  <h2>Skills</h2>
+  <div class="skills-grid">
+    <div class="skill-group">
+      <div class="skill-group-title">AI / ML</div>
+      <div class="skill-tags"><span class="skill-tag">Applied ML</span><span class="skill-tag">NLP Embeddings</span><span class="skill-tag">Model validation</span><span class="skill-tag">Model monitoring</span><span class="skill-tag">Feature engineering</span><span class="skill-tag">AI automation</span><span class="skill-tag">Predictive analytics</span></div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">Product</div>
+      <div class="skill-tags"><span class="skill-tag">PRD writing</span><span class="skill-tag">Roadmapping</span><span class="skill-tag">A/B testing</span><span class="skill-tag">RICE framework</span><span class="skill-tag">User research</span><span class="skill-tag">Wireframing</span><span class="skill-tag">Metrics definition</span><span class="skill-tag">Stakeholder alignment</span></div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">Technical</div>
+      <div class="skill-tags"><span class="skill-tag">Python</span><span class="skill-tag">SQL</span><span class="skill-tag">scikit-learn</span><span class="skill-tag">Data pipelines</span><span class="skill-tag">Power BI</span><span class="skill-tag">Tableau</span></div>
+    </div>
+  </div>
+</section>
+<section style="padding-top: 0;">
+  <div class="section-tag">Background</div>
+  <h2>Education & certifications</h2>
+  <div class="cert-list">
+    <div class="cert-item"><div class="cert-dot"></div><div><div class="cert-name">AI First Product Management</div><div class="cert-issuer">Airtribe</div></div></div>
+    <div class="cert-item"><div class="cert-dot"></div><div><div class="cert-name">Advanced Data Science & AI</div><div class="cert-issuer">IIT Madras · Intelipaat</div></div></div>
+    <div class="cert-item"><div class="cert-dot" style="background:#378ADD;"></div><div><div class="cert-name">PGDM in Marketing</div><div class="cert-issuer">NMIMS · 2020–2022</div></div></div>
+    <div class="cert-item"><div class="cert-dot" style="background:#378ADD;"></div><div><div class="cert-name">Bachelor's in Financial Markets</div><div class="cert-issuer">SIES · 2016–2019</div></div></div>
+    <div class="cert-item"><div class="cert-dot"></div><div><div class="cert-name">Data Analytics & Visualization Job Simulation</div><div class="cert-issuer">Accenture North America</div></div></div>
+  </div>
+</section>
+<div class="contact-section" id="contact">
+  <div class="contact-title">Let's build something together</div>
+  <div class="contact-sub">Open to APM (AI) roles · Bengaluru · Hands-on AI/ML product experience</div>
+  <div class="contact-links">
+    <a href="#" class="contact-link" id="email-link">✉ <span id="email-text">loading...</span></a>
+        <a href="https://www.linkedin.com/in/prajwal-salian-0604a51b2/" class="contact-link" target="_blank">LinkedIn ↗</a>
+    <a href="tel:+917506310318" class="contact-link">📞 +91 7506310318</a>
+  </div>
+</div>
+<script>
+  var u="prajwal.salian1998.ps";
+  var d="gmail.com";
+  var el=document.getElementById("email-link");
+  var tx=document.getElementById("email-text");
+  var addr=u+"@"+d;
+  el.href="mailto:"+addr;
+  tx.textContent=addr;
+</script>
+</body>
+</html>
